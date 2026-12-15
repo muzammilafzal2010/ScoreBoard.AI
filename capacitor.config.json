@@ -1,0 +1,9 @@
+{
+  "appId": "com.scoreboardai.tapeball",
+  "appName": "ScoreBoard AI",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

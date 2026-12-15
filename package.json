@@ -1,0 +1,20 @@
+{
+  "name": "scoreboard-ai",
+  "version": "2.0.0",
+  "description": "ScoreBoard AI — Local Tape Ball Cricket Scoring, Tournaments, Big Screen Display & Offline PDF Scorecards",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/scoringEngine.test.js",
+    "cap:init": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  }
+}

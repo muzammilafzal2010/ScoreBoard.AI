@@ -1,0 +1,25 @@
+{
+  "name": "ScoreBoard AI",
+  "short_name": "ScoreBoard AI",
+  "description": "Local Pakistani Tape Ball Cricket scoring, tournaments, big screen display, and PDF scorecards.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0F14",
+  "theme_color": "#00C781",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

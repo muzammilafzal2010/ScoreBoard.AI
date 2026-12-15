@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#00C781" />
+    <title>ScoreBoard AI — Big Screen Ground Display</title>
+    <script>
+      (function () {
+        var prefix = window.location.pathname.indexOf('/screen/') === 0 ? '/' : '';
+        document.write('<link rel="stylesheet" href="' + prefix + 'css/style.css" />');
+        document.write('<script src="' + prefix + 'js/storage.js" defer><\/script>');
+        document.write('<script src="' + prefix + 'js/scoringEngine.js" defer><\/script>');
+        document.write('<script src="' + prefix + 'js/qrcode.js" defer><\/script>');
+        document.write('<script src="' + prefix + 'js/bigscreen.js" defer><\/script>');
+      })();
+    </script>
+  </head>
+  <body class="bigscreen-body">
+    <div id="bigscreen-root" class="bigscreen-root"></div>
+  </body>
+</html>

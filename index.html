@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#00C781" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description"
+    content="ScoreBoard AI — Cricket scoring, tournament management, and match analytics platform." />
+  <title>ScoreBoard AI</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/storage.js" defer></script>
+  <script src="js/scoringEngine.js" defer></script>
+  <script src="js/scoringUI.js" defer></script>
+  <script src="js/teamsPlayers.js" defer></script>
+  <script src="js/tournaments.js" defer></script>
+  <script src="js/statistics.js" defer></script>
+  <script src="js/pdfExport.js" defer></script>
+  <script src="js/qrcode.js" defer></script>
+  <script src="js/matchHistory.js" defer></script>
+  <script src="js/createMatch.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+  <div id="app-wrapper" class="app-wrapper">
+    <!-- Top Application Header -->
+    <header id="app-header" class="app-header">
+      <div class="header-brand">
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle navigation menu"
+          aria-controls="app-sidebar" aria-expanded="false">
+          Menu
+        </button>
+        <a href="#dashboard" id="app-logo" class="app-logo">ScoreBoard AI</a>
+      </div>
+
+      <div class="header-actions">
+        <div id="header-search" class="header-search">
+          <label for="search-input" class="visually-hidden">Search</label>
+          <input type="search" id="search-input" class="search-input"
+            placeholder="Search matches, teams, tournaments..." />
+        </div>
+        <div id="user-profile-area" class="user-profile-area">
+          <span id="user-name" class="user-name">Guest Scorer</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout Container -->
+    <div id="app-body" class="app-body">
+      <!-- Sidebar Navigation -->
+      <aside id="app-sidebar" class="app-sidebar" aria-label="Sidebar Navigation">
+        <nav id="sidebar-nav" class="sidebar-nav" aria-label="Main Navigation">
+          <ul id="nav-list" class="nav-list">
+            <li class="nav-item">
+              <a href="#dashboard" id="nav-dashboard" class="nav-link active" data-section="dashboard">
+                Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#live-matches" id="nav-live-matches" class="nav-link" data-section="live-matches">
+                Live Matches
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#create-match" id="nav-create-match" class="nav-link" data-section="create-match">
+                Create Match
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#tournaments" id="nav-tournaments" class="nav-link" data-section="tournaments">
+                Tournaments
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#teams" id="nav-teams" class="nav-link" data-section="teams">
+                Teams
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#players" id="nav-players" class="nav-link" data-section="players">
+                Players
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#statistics" id="nav-statistics" class="nav-link" data-section="statistics">
+                Statistics
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#settings" id="nav-settings" class="nav-link" data-section="settings">
+                Settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Dashboard Content -->
+      <main id="main-content" class="main-content">
+        <!-- Welcome Section -->
+        <section id="welcome-section" class="dashboard-section welcome-section" aria-labelledby="welcome-heading">
+          <h1 id="welcome-heading" class="welcome-heading">Welcome to ScoreBoard AI</h1>
+          <p id="welcome-subtitle" class="welcome-subtitle">
+            Your complete cricket scoring and tournament management platform.
+          </p>
+        </section>
+
+        <!-- Create New Match Section -->
+        <section id="create-match-section" class="dashboard-section create-match-section"
+          aria-labelledby="create-match-heading">
+          <h2 id="create-match-heading" class="section-heading">Create New Match</h2>
+          <p class="section-description">
+            Set up match format, overs, teams, and start a new cricket scoring session.
+          </p>
+          <button type="button" id="btn-create-match" class="btn btn-primary">
+            Create New Match
+          </button>
+        </section>
+
+        <!-- Quick Statistics Overview -->
+        <section id="stats-overview-section" class="dashboard-section stats-overview-section"
+          aria-label="Statistics Overview">
+          <article id="stat-total-matches" class="stat-card">
+            <h2 class="stat-title">Total Matches</h2>
+            <p id="value-total-matches" class="stat-value">0</p>
+          </article>
+
+          <article id="stat-live-matches" class="stat-card">
+            <h2 class="stat-title">Live Matches</h2>
+            <p id="value-live-matches" class="stat-value">0</p>
+          </article>
+
+          <article id="stat-total-tournaments" class="stat-card">
+            <h2 class="stat-title">Total Tournaments</h2>
+            <p id="value-total-tournaments" class="stat-value">0</p>
+          </article>
+
+          <article id="stat-registered-teams" class="stat-card">
+            <h2 class="stat-title">Registered Teams</h2>
+            <p id="value-registered-teams" class="stat-value">0</p>
+          </article>
+        </section>
+
+        <!-- Live Matches Section -->
+        <section id="live-matches-section" class="dashboard-section live-matches-section"
+          aria-labelledby="live-matches-heading">
+          <h2 id="live-matches-heading" class="section-heading">Live Matches</h2>
+          <div id="live-matches-container" class="matches-container">
+            <p id="live-matches-placeholder" class="placeholder-text">
+              No live matches currently active. Click "Create New Match" to begin.
+            </p>
+          </div>
+        </section>
+
+        <!-- Recent Matches Section -->
+        <section id="recent-matches-section" class="dashboard-section recent-matches-section"
+          aria-labelledby="recent-matches-heading">
+          <h2 id="recent-matches-heading" class="section-heading">Recent Matches</h2>
+          <div id="recent-matches-container" class="matches-container">
+            <p id="recent-matches-placeholder" class="placeholder-text">
+              No recent matches recorded yet.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Application Footer -->
+    <footer id="app-footer" class="app-footer">
+      <p class="footer-text">&copy; 2026 ScoreBoard AI. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+
+</html>
